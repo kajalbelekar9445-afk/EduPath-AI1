@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Preparation - EduPath AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            background: #f7f6fc;
+            font-family: Arial, sans-serif;
+        }
+
+        .interview-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #6c4ce4;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin: 20px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #6c4ce4;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #6c4ce4;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="interview-container">
+
+    <h1>💡 Interview Preparation</h1>
+
+    <p class="subtitle">
+        Select a topic and practice important interview questions.
+    </p>
+
+    <form action="{{ url_for('interview') }}" method="POST">
+
+        <div class="form-group">
+            <label>Select Interview Category</label>
+
+            <select name="category" required>
+                <option value="">-- Select Category --</option>
+                <option value="Python">Python Interview</option>
+                <option value="Java">Java Interview</option>
+                <option value="SQL">SQL Interview</option>
+                <option value="HR">HR Interview</option>
+                <option value="Technical">Technical Interview</option>
+            </select>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Start Practice
+        </button>
+
+    </form>
+
+    <a href="{{ url_for('dashboard') }}" class="back-link">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Results - EduPath AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .result-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #6c4ce4;
+        }
+
+        .career-card {
+            background: #f5f2ff;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 5px solid #6c4ce4;
+        }
+
+        .career-card h3 {
+            color: #6c4ce4;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #6c4ce4;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="result-container">
+
+    <h1>🎯 Your Career Recommendations</h1>
+
+    <p><strong>Education:</strong> {{ education }}</p>
+    <p><strong>Interest:</strong> {{ interest }}</p>
+    <p><strong>Skills:</strong> {{ skills }}</p>
+    <p><strong>Career Goal:</strong> {{ goal }}</p>
+
+    <hr>
+
+    <h2>Recommended Career Options</h2>
+
+    {% for career in careers %}
+    <div class="career-card">
+        <h3>✨ {{ career }}</h3>
+        <p>Explore this career based on your selected interest.</p>
+    </div>
+    {% endfor %}
+
+    <a href="{{ url_for('career') }}" class="back-btn">
+        Try Again
+    </a>
+
+    <a href="{{ url_for('dashboard') }}" class="back-btn">
+        Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

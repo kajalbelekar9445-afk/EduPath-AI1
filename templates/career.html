@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Recommendation - EduPath AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .career-container {
+            max-width: 750px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .career-container h1 {
+            color: #6c4ce4;
+            margin-bottom: 10px;
+        }
+
+        .career-container p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #6c4ce4;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #5435c5;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            color: #6c4ce4;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="career-container">
+
+        <h1>🎯 Career Recommendation</h1>
+
+        <p>Enter your details to explore suitable career options.</p>
+
+        <form action="{{ url_for('career') }}" method="POST">
+
+            <div class="form-group">
+                <label>Education</label>
+                <select name="education" required>
+                    <option value="">Select Education</option>
+                    <option value="10th">10th</option>
+                    <option value="12th">12th</option>
+                    <option value="Diploma">Diploma</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Graduation">Graduation</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Choose Your Interest</label>
+                <select name="interest" required>
+                    <option value="">Select Interest</option>
+                    <option value="Programming">Programming</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Design">Design</option>
+                    <option value="Business">Business</option>
+                    <option value="Science">Science</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Communication">Communication</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Your Skills</label>
+                <input type="text" name="skills"
+                       placeholder="Example: Python, Java, Communication"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Career Goal</label>
+                <select name="goal" required>
+                    <option value="">Select Career Goal</option>
+                    <option value="Job">Get a Job</option>
+                    <option value="Higher Studies">Higher Studies</option>
+                    <option value="Business">Start a Business</option>
+                    <option value="Government Job">Government Job</option>
+                </select>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Get Career Recommendation
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('dashboard') }}" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>

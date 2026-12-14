@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Analysis - EduPath AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .performance-container {
+            max-width: 750px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #6c4ce4;
+        }
+
+        .subject-group {
+            margin-bottom: 20px;
+        }
+
+        .subject-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .subject-group input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #6c4ce4;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            color: #6c4ce4;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="performance-container">
+
+    <h1>📊 Performance Analysis</h1>
+
+    <p>Enter your subject marks to analyze your academic performance.</p>
+
+    <form action="{{ url_for('performance') }}" method="POST">
+
+        <div class="subject-group">
+            <label>Subject 1</label>
+            <input type="number" name="subject1" min="0" max="100" placeholder="Enter marks out of 100" required>
+        </div>
+
+        <div class="subject-group">
+            <label>Subject 2</label>
+            <input type="number" name="subject2" min="0" max="100" placeholder="Enter marks out of 100" required>
+        </div>
+
+        <div class="subject-group">
+            <label>Subject 3</label>
+            <input type="number" name="subject3" min="0" max="100" placeholder="Enter marks out of 100" required>
+        </div>
+
+        <div class="subject-group">
+            <label>Subject 4</label>
+            <input type="number" name="subject4" min="0" max="100" placeholder="Enter marks out of 100" required>
+        </div>
+
+        <div class="subject-group">
+            <label>Subject 5</label>
+            <input type="number" name="subject5" min="0" max="100" placeholder="Enter marks out of 100" required>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Analyze Performance
+        </button>
+
+    </form>
+
+    <a href="{{ url_for('dashboard') }}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

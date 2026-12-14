@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analysis Report - EduPath AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .result-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        h1, h2 {
+            color: #6c4ce4;
+        }
+
+        .result-box {
+            background: #f5f2ff;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .suggestion-box {
+            background: #eaf8ee;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .result-box p, .suggestion-box p {
+            font-size: 16px;
+            margin: 12px 0;
+        }
+
+        .skill {
+            display: inline-block;
+            background: #e5ddff;
+            color: #5635bd;
+            padding: 9px 15px;
+            margin: 6px;
+            border-radius: 20px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin: 15px 10px 0 0;
+            padding: 12px 20px;
+            background: #6c4ce4;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="result-container">
+
+    <h1>📄 Resume Analysis Report</h1>
+
+    <div class="result-box">
+
+        <h2>📁 Uploaded Resume</h2>
+
+        <p><strong>File Name:</strong> {{ filename }}</p>
+
+        <p><strong>Total Words:</strong> {{ word_count }}</p>
+
+    </div>
+
+    <div class="result-box">
+
+        <h2>💻 Skills Identified</h2>
+
+        {% if found_skills %}
+
+            {% for skill in found_skills %}
+                <span class="skill">✅ {{ skill }}</span>
+            {% endfor %}
+
+        {% else %}
+
+            <p>No matching skills identified in your resume.</p>
+
+        {% endif %}
+
+    </div>
+
+    <div class="suggestion-box">
+
+        <h2>💡 Improvement Suggestions</h2>
+
+        {% for suggestion in suggestions %}
+            <p>• {{ suggestion }}</p>
+        {% endfor %}
+
+    </div>
+
+    <a href="{{ url_for('resume') }}" class="back-btn">
+        Upload Another Resume
+    </a>
+
+    <a href="{{ url_for('dashboard') }}" class="back-btn">
+        Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

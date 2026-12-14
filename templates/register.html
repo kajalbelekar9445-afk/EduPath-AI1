@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPath | Student Registration</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .register-section {
+            min-height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+            background: linear-gradient(120deg, #f8f5ff, #fdf8ff);
+        }
+
+        .register-box {
+            width: 480px;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(80,50,150,0.12);
+        }
+
+        .register-box h2 {
+            text-align: center;
+            color: #4935a8;
+            font-size: 28px;
+        }
+
+        .register-box p {
+            text-align: center;
+            color: #888;
+            margin: 12px 0 25px;
+        }
+
+        .register-box input,
+        .register-box select {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 17px;
+            border: 1px solid #ddd5ef;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .register-box input:focus,
+        .register-box select:focus {
+            border-color: #8050cf;
+        }
+
+        .register-box button {
+            width: 100%;
+            padding: 14px;
+            background: #6843c5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .register-box button:hover {
+            background: #402b92;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #8050cf;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">EduPath <span>AI</span></div>
+    <a href="/" class="nav-btn">Back to Home</a>
+</nav>
+
+<section class="register-section">
+
+    <div class="register-box">
+
+        <h2>Create Account</h2>
+
+        <p>Start your smart career journey with EduPath AI.</p>
+
+        <form action="/register" method="POST">
+
+            <input type="text" name="fullname"
+                   placeholder="Full Name" required>
+
+            <input type="email" name="email"
+                   placeholder="Email Address" required>
+
+            <input type="text" name="username"
+                   placeholder="Username" required>
+
+            <input type="password" name="password"
+                   placeholder="Create Password" required>
+
+            <select name="education" required>
+                <option value="">Select Education</option>
+                <option>10th</option>
+                <option>12th</option>
+                <option>Diploma</option>
+                <option>Undergraduate</option>
+                <option>Postgraduate</option>
+            </select>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="/login">Login Here</a>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 EduPath AI | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

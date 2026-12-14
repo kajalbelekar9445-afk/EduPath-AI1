@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Result - EduPath AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .result-container {
+            max-width: 750px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #6c4ce4;
+        }
+
+        .result-box {
+            background: #f5f2ff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .result-box h2 {
+            color: #6c4ce4;
+        }
+
+        .result-box p {
+            font-size: 17px;
+            margin: 12px 0;
+        }
+
+        .suggestion {
+            background: #eaf8ee;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin: 10px 10px 0 0;
+            padding: 12px 20px;
+            background: #6c4ce4;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="result-container">
+
+    <h1>📊 Your Performance Report</h1>
+
+    <div class="result-box">
+
+        <h2>Marks Details</h2>
+
+        {% for mark in marks %}
+            <p>Subject {{ loop.index }}: {{ mark }} / 100</p>
+        {% endfor %}
+
+        <hr>
+
+        <p><strong>Total Marks:</strong> {{ total }} / 500</p>
+
+        <p><strong>Percentage:</strong> {{ "%.2f"|format(percentage) }}%</p>
+
+        <p><strong>Grade:</strong> {{ grade }}</p>
+
+        <p><strong>Feedback:</strong> {{ feedback }}</p>
+
+    </div>
+
+    <div class="suggestion">
+        <h2>💡 Improvement Suggestions</h2>
+        <p>{{ suggestion }}</p>
+    </div>
+
+    <a href="{{ url_for('performance') }}" class="back-btn">
+        Analyze Again
+    </a>
+
+    <a href="{{ url_for('dashboard') }}" class="back-btn">
+        Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

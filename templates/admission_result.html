@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission Guidance - EduPath AI</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #f7f6fc;
+            font-family: Arial, sans-serif;
+        }
+
+        .result-container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        h1, h2 {
+            color: #6c4ce4;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .info {
+            background: #f3efff;
+            padding: 18px;
+            border-radius: 10px;
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+
+        li {
+            margin: 12px 0;
+            color: #444;
+        }
+
+        .notice {
+            background: #fff5df;
+            padding: 15px;
+            border-radius: 8px;
+            line-height: 1.6;
+            color: #654b15;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #6c4ce4;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="result-container">
+
+    <h1>🎓 Admission Guidance</h1>
+
+    <div class="info">
+        <p><strong>Qualification:</strong> {{ qualification }}</p>
+        <p><strong>Interested Course:</strong> {{ course }}</p>
+        <p><strong>Marks Percentage:</strong> {{ percentage }}%</p>
+        <p><strong>Course Stream:</strong> {{ details.stream }}</p>
+    </div>
+
+    <h2>📌 Admission Guidance</h2>
+    <p>{{ details.guidance }}</p>
+
+    <h2>📄 Required Documents Checklist</h2>
+
+    <ul>
+        {% for document in details.documents %}
+            <li>{{ document }}</li>
+        {% endfor %}
+    </ul>
+
+    <div class="notice">
+        <strong>Important Note:</strong>
+        This is general admission guidance, not a confirmation of eligibility or admission.
+        Eligibility, entrance exams and required documents vary by institution and admission year.
+        Always check the latest official admission brochure.
+    </div>
+
+    <a href="{{ url_for('admission') }}" class="back-btn">Check Again</a>
+
+    <a href="{{ url_for('dashboard') }}" class="back-btn">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

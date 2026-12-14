@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - EduPath AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f7f6fc;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #6c4ce4;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .navbar h2 {
+            margin: 0;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .dashboard {
+            max-width: 1150px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .welcome h1 {
+            color: #6c4ce4;
+            font-size: 32px;
+        }
+
+        .welcome p {
+            color: #666;
+            font-size: 17px;
+        }
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(108,76,228,0.15);
+        }
+
+        .dashboard-card h3 {
+            color: #6c4ce4;
+            font-size: 21px;
+        }
+
+        .dashboard-card p {
+            color: #666;
+            line-height: 1.6;
+            min-height: 50px;
+        }
+
+        .submit-btn {
+            display: inline-block;
+            background: #6c4ce4;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .submit-btn:hover {
+            background: #5234c4;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 22px;
+            color: #777;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                padding: 15px;
+            }
+
+            .welcome h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>🎓 EduPath AI</h2>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
+    <div class="dashboard">
+
+        <div class="welcome">
+            <h1>Welcome, {{ session['student_name'] }}! 👋</h1>
+            <p>Your Personal Education and Career Intelligence Dashboard</p>
+        </div>
+
+        <div class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <h3>🎯 Career Recommendation</h3>
+                <p>Explore career options based on your interests, education and skills.</p>
+                <a href="{{ url_for('career') }}" class="submit-btn">Explore Now</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>📊 Performance Analysis</h3>
+                <p>Understand your academic performance and identify areas to improve.</p>
+                <a href="{{ url_for('performance') }}" class="submit-btn">Analyze Now</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>📄 Resume Analyzer</h3>
+                <p>Upload your resume, identify important skills and get improvement suggestions.</p>
+                <a href="{{ url_for('resume') }}" class="submit-btn">Analyze Resume</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>📚 Learning Roadmap</h3>
+                <p>Choose your career field and get a step-by-step learning roadmap.</p>
+                <a href="{{ url_for('roadmap') }}" class="submit-btn">View Roadmap</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>💡 Interview Preparation</h3>
+                <p>Prepare for interviews with Python, Java, SQL, HR and Technical questions with answers.</p>
+                <a href="{{ url_for('interview') }}" class="submit-btn">Start Practice</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>🎓 Admission Assistant</h3>
+                <p>Explore educational opportunities and get admission guidance based on your qualification and interests.</p>
+                <a href="{{ url_for('admission') }}" class="submit-btn">Get Guidance</a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 EduPath AI | AI-Powered Education & Career Intelligence Platform</p>
+    </div>
+
+</body>
+</html>

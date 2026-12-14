@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+
+<html lang="en"> <head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">     \<title>AI Resume Analyzer - EduPath AI\</title>
+
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+    .resume-container {
+        max-width: 750px;
+        margin: 50px auto;
+        padding: 35px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+        color: #6c4ce4;
+        text-align: center;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 30px;
+    }
+
+    .upload-box {
+        border: 2px dashed #6c4ce4;
+        background: #f8f6ff;
+        padding: 40px 20px;
+        text-align: center;
+        border-radius: 12px;
+        margin: 25px 0;
+    }
+
+    .upload-box h2 {
+        color: #6c4ce4;
+    }
+
+    input[type="file"] {
+        margin-top: 20px;
+        padding: 12px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 14px;
+        background: #6c4ce4;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 17px;
+        cursor: pointer;
+    }
+
+    .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        color: #6c4ce4;
+        text-decoration: none;
+    }
+
+    .info {
+        color: #777;
+        font-size: 14px;
+    }
+</style>
+
+
+</head>
+
+<body>
+
+<div class="resume-container">
+
+
+<h1>📄 AI Resume Analyzer</h1>
+
+<p class="subtitle">
+    Upload your resume and get skill analysis and career improvement suggestions.
+</p>
+
+<form action="{{ url_for('resume') }}" method="POST" enctype="multipart/form-data">
+
+    <div class="upload-box">
+
+        <h2>📁 Upload Your Resume</h2>
+
+        <p>Select your resume from your computer.</p>
+
+        <input
+            type="file"
+            name="resume_file"
+            accept=".pdf,.docx"
+            required
+        >
+
+        <p class="info">Supported formats: PDF and DOCX</p>
+        <p class="info">Maximum file size: 5 MB</p>
+
+    </div>
+
+    <button type="submit" class="submit-btn">
+        🚀 Analyze My Resume
+    </button>
+
+</form>
+
+<a href="{{ url_for('dashboard') }}" class="back-link">
+    ← Back to Dashboard
+</a>
+
+
+</div>
+
+</body>
+</html>
